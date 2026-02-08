@@ -4,10 +4,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        "sp-green": "#1DB954", // The iconic Spotify green
-        "sp-black": "#121212", // Main background
-        "sp-gray": "#181818", // Card background
-        "sp-light-gray": "#282828", // Hover state color
+        "music-cyan": "#06b6d4", // Matches cyan-500
+        "music-black": "#000000", // Pure black for Sidebar/PlayingView
+        "music-dark": "#121212", // Gradient start for Main
+        "music-card": "#181818", // Card background
+        "music-hover": "#282828", // Card hover state
+      },
+      animation: {
+        toast: "toast-in 0.3s ease-out forwards",
+      },
+      keyframes: {
+        "toast-in": {
+          "0%": { transform: "translate(-50%, 20px)", opacity: "0" },
+          "100%": { transform: "translate(-50%, 0)", opacity: "1" },
+        },
       },
     },
   },

@@ -28,12 +28,7 @@ export default function PlayingView({
   onVolumeChange,
   isMuted,
   setIsMuted,
-  songs,
 }) {
-  const currentIndex = songs.findIndex((s) => s.id === currentSong.id);
-  const nextSong = songs[(currentIndex + 1) % songs.length];
-  const prevSong = songs[(currentIndex - 1 + songs.length) % songs.length];
-
   const formatTime = (t) => {
     if (isNaN(t)) return "0:00";
     const m = Math.floor(t / 60);
@@ -42,44 +37,34 @@ export default function PlayingView({
   };
 
   return (
-    <div className="fixed inset-0 bg-[#0a0a0a] z-[100] flex flex-col items-center justify-between p-12">
+    <div className="fixed inset-0 bg-black z-[100] flex flex-col items-center justify-between p-12">
       <div className="w-full flex justify-between items-center max-w-6xl">
-        <span className="text-gray-500 uppercase font-black text-xs tracking-widest">
-          Hit list
+        <span className="text-gray-500 font-black text-xs tracking-widest uppercase">
+          Playing Now
         </span>
         <button
           onClick={closePlayer}
-          className="text-gray-500 hover:text-white transition transform hover:scale-110"
+          className="text-gray-500 hover:text-white"
         >
           <X size={40} />
         </button>
       </div>
 
-      <div className="flex items-center gap-10 sm:gap-20 justify-center w-full">
-        <div className="hidden lg:block opacity-10 scale-75 w-40 text-center">
-          <img src={prevSong.img} className="mb-4 rounded" alt="" />
-          <p className="font-bold truncate text-sm">{prevSong.title}</p>
-        </div>
-        <div className="text-center">
-          <img
-            src={currentSong.img}
-            className="w-64 h-64 sm:w-80 sm:h-80 object-cover shadow-[0_40px_100px_rgba(0,0,0,0.8)] mb-8"
-            alt=""
-          />
-          <h1 className="text-4xl sm:text-5xl font-black mb-2 tracking-tighter">
-            {currentSong.title}
-          </h1>
-          <p className="text-gray-400 text-xl font-medium">
-            {currentSong.artist}
-          </p>
-        </div>
-        <div className="hidden lg:block opacity-10 scale-75 w-40 text-center">
-          <img src={nextSong.img} className="mb-4 rounded" alt="" />
-          <p className="font-bold truncate text-sm">{nextSong.title}</p>
-        </div>
+      <div className="text-center">
+        <img
+          src={currentSong.img}
+          className="w-80 h-80 object-cover shadow-[0_40px_80px_rgba(0,0,0,0.8)] mb-8"
+          alt=""
+        />
+        <h1 className="text-5xl font-black mb-2 tracking-tighter">
+          {currentSong.title}
+        </h1>
+        <p className="text-gray-400 text-xl font-medium">
+          {currentSong.artist}
+        </p>
       </div>
 
-      <div className="w-full max-w-4xl space-y-10">
+      <div className="w-full max-w-4xl space-y-8">
         <div className="space-y-4">
           <div
             className="h-[4px] w-full bg-white/10 relative rounded-full cursor-pointer"
@@ -104,7 +89,7 @@ export default function PlayingView({
               {isMuted ? (
                 <VolumeX size={24} className="text-red-500" />
               ) : (
-                <Volume2 size={24} className="text-gray-500 hover:text-white" />
+                <Volume2 size={24} className="text-gray-500" />
               )}
             </button>
             <input
@@ -114,20 +99,17 @@ export default function PlayingView({
               step="0.01"
               value={isMuted ? 0 : volume}
               onChange={onVolumeChange}
-              className="w-24 accent-white h-1 bg-white/10 rounded-full appearance-none cursor-pointer"
+              className="w-24 accent-white h-1 bg-white/40 rounded-full cursor-pointer appearance-none"
             />
           </div>
 
           <div className="flex items-center gap-10">
             <SkipBack
               size={36}
-              className="cursor-pointer text-gray-500 hover:text-white transition"
+              className="cursor-pointer text-gray-500 hover:text-white"
               onClick={() => skipSong("prev")}
             />
-            <button
-              onClick={togglePlay}
-              className="transition hover:scale-110 active:scale-95"
-            >
+            <button onClick={togglePlay} className="transition active:scale-90">
               {isPlaying ? (
                 <div className="w-16 h-16 rounded-full border-2 border-white flex items-center justify-center">
                   <Square size={20} fill="white" />
@@ -138,7 +120,7 @@ export default function PlayingView({
             </button>
             <SkipForward
               size={36}
-              className="cursor-pointer text-gray-500 hover:text-white transition"
+              className="cursor-pointer text-gray-500 hover:text-white"
               onClick={() => skipSong("next")}
             />
           </div>
@@ -147,7 +129,9 @@ export default function PlayingView({
             <Heart
               size={24}
               fill={isLiked ? "white" : "none"}
-              className={`${isLiked ? "text-white" : "text-gray-500"} cursor-pointer`}
+              className={
+                isLiked ? "text-white" : "text-gray-500 cursor-pointer"
+              }
               onClick={onLike}
             />
             <div
@@ -155,13 +139,13 @@ export default function PlayingView({
               onClick={() => setAutoplay(!isAutoplay)}
             >
               <span
-                className={`text-[10px] font-black tracking-widest transition ${isAutoplay ? "text-cyan-500" : "text-gray-500"}`}
+                className={`text-[10px] font-black tracking-widest ${isAutoplay ? "text-cyan-400" : "text-gray-500"}`}
               >
                 AUTOPLAY
               </span>
               {!isAutoplay && (
                 <div className="absolute inset-0 flex items-center justify-center text-gray-400 opacity-60">
-                  <Slash size={32} strokeWidth={1.5} />
+                  <Slash size={32} />
                 </div>
               )}
             </div>
