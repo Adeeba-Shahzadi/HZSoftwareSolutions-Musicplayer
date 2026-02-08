@@ -54,17 +54,6 @@ colors: {
 npm run dev
 ```
 
-### 📁 Project StructurePlaintextsrc/
-
-├── components/
-│ ├── Sidebar.jsx # Navigation and Playlist links
-│ └── PlayingView.jsx # Full-screen audio controller
-├── data/
-│ └── songs.js # Track metadata (Title, Artist, URL, Img)
-├── App.jsx # Central logic, state, and view routing
-├── index.css # Custom scrollbars and range inputs
-└── main.jsx # Entry point
-
 ### 🎨 Color Palette Reference
 
 Component,Hex Code
